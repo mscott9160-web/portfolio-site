@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroPipelineLazy from "./HeroPipelineLazy";
 
 export default function Home() {
   return (
@@ -19,9 +20,9 @@ export default function Home() {
       <section className="hero shell" id="top">
         <div className="hero-copy reveal">
           <h1>
-            I build the systems that
+            I build AI systems for
             <br />
-            <em>move money</em> correctly.
+            <em>money</em> that has to be right.
           </h1>
           <p className="lede">
             Myles B. Scott — backend engineer working on financial infrastructure and applied AI. I
@@ -64,6 +65,12 @@ export default function Home() {
           <span className="signal-mark">✳</span>
         </div>
       </div>
+      <section className="hero-pipeline shell" aria-label="Fraud investigator pipeline">
+        <HeroPipelineLazy />
+        <p className="hp-note">
+          Rates and cost per case are measured over a 50-case run. The cases drawn are illustrative.
+        </p>
+      </section>
       <section className="work-section shell" id="work">
         <div className="section-heading">
           <p className="eyebrow">Selected work</p>
@@ -164,8 +171,8 @@ export default function Home() {
               </h3>
               <p>
                 A barber marketplace built around four different people with four different needs:
-                customers, barbers, studio owners, and platform admins. Booking transitions are
-                explicit, with a transactional PostgreSQL write path designed around idempotency.
+                customers, barbers, studio owners, and platform admins. It uses typed booking state
+                transitions with local double-booking protection.
               </p>
               <p>TypeScript · React Native · Expo · Supabase · PostgreSQL</p>
               <Link href="/work/fade-society">
@@ -206,6 +213,57 @@ export default function Home() {
               </a>
             </div>
           </article>
+          <article className="project-card project-ink">
+            <div className="project-top">
+              <span>06 / Applied AI</span>
+              <span>↗</span>
+            </div>
+            <div>
+              <h3>Keeping the model out of the risk decision.</h3>
+              <p>
+                Fraud Investigator runs a CrewAI investigator and reviewer pair that calls an
+                XGBoost risk scorer as a tool instead of asking a model to judge risk. Every case
+                returns ESCALATE or CLEAR with a rationale and an evidence array, and the crew is
+                benchmarked against a rules-only baseline and the model alone.
+              </p>
+              <p>Python · CrewAI · XGBoost · Polars · Gradio</p>
+              <Link href="/work/fraud-investigator">
+                Read more <span>↗</span>
+              </Link>{" "}
+              <a
+                href="https://github.com/mscott9160-web/fraud-investigator"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View code <span>↗</span>
+              </a>
+            </div>
+          </article>
+          <article className="project-card project-blue">
+            <div className="project-top">
+              <span>07 / Agent Tooling</span>
+              <span>↗</span>
+            </div>
+            <div>
+              <h3>Defining the team once, not per tool.</h3>
+              <p>
+                Aurora defines a 16-role agentic development team once, tool-neutral, then installs
+                it into VS Code Copilot and Claude Code through thin per-host wrappers. It ships 10
+                reusable skills and scopes file-editing to 4 of the 16 roles.
+              </p>
+              <p>Markdown · PowerShell · Bash</p>
+              <Link href="/work/aurora">
+                Read more <span>↗</span>
+              </Link>{" "}
+              <a
+                href="https://github.com/mscott9160-web/aurora-agentic-team"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View code <span>↗</span>
+              </a>
+            </div>
+          </article>
         </div>
       </section>
       <section className="about-section shell" id="about">
@@ -219,17 +277,18 @@ export default function Home() {
         </div>
         <div className="about-copy">
           <p>
+            Most of my recent work is AI in places where it has to be careful: open-source LLMs in
+            accounting services and CI/CD pipelines, a 16-role agentic development team installed
+            into Copilot and Claude Code, a read-only MCP server over enterprise financial APIs, and
+            internal tooling that helps teams adopt agent frameworks, prompts, and skills
+            responsibly.
+          </p>
+          <p>
             I&apos;m a Software Engineer III at USAA on the financial accounting team. I lead
             backend development on real-time, event-driven services with Java, Spring Boot, Apache
             Kafka, Oracle Cloud GL, and enterprise compliance controls baked into every path. I
             build bidirectional financial APIs and self-service onboarding workflows for new GL
             source systems.
-          </p>
-          <p>
-            Most of my recent work is AI in places where it has to be careful: open-source LLMs in
-            accounting services and CI/CD pipelines, a multi-agent development framework modeling a
-            full scrum team, a read-only MCP server over enterprise financial APIs, and internal
-            tooling that helps teams adopt agent frameworks, prompts, and skills responsibly.
           </p>
           <p className="eyebrow">
             Also exploring — agent evaluation, cost attribution for inference, and where retrieval
@@ -242,7 +301,7 @@ export default function Home() {
             <span>LLM integration &amp; MCP</span>
           </div>
           <p className="eyebrow">
-            M.S. Financial Technology &amp; Analytics candidate, UT Dallas — December 2027
+            M.S. Financial Technology &amp; Analytics candidate, UT Dallas — May 2028
           </p>
           <a
             className="button button-outline"
