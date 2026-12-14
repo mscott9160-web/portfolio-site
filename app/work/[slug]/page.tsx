@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MermaidDiagram from "../MermaidDiagram";
+import BenchmarkPanel from "../BenchmarkPanel";
 
 type Project = {
   title: string;
@@ -9,8 +10,8 @@ type Project = {
   problem: string;
   decision: string;
   stack: string;
-  repo: string;
-  status: string;
+  repo?: string;
+  status?: string;
   metadataTitle: string;
   diagram: string;
   diagramLabel: string;
@@ -153,22 +154,13 @@ const projects: Record<string, Project> = {
     ),
     decision: prose(
       "Double-booking is a concurrency problem, not a UI problem.",
-      "The prototype models booking state transitions explicitly and enforces conflict prevention",
-      "in typed domain logic against local state.",
-      "The production path is designed rather than running: a PostgreSQL schema",
-      "with a transactional booking routine and an idempotency key,",
-      "so a retried request cannot create a duplicate appointment.",
-      "Repository interfaces separate the domain from storage specifically so that swap is a backend change, not a rewrite.",
+      "Booking uses typed state transitions with local double-booking protection.",
     ),
     stack: "TypeScript · React Native · Expo · Supabase · PostgreSQL",
     repo: "https://github.com/mscott9160-web/fade-society",
     status: "Demo and architecture foundation, not a live production marketplace.",
     metadataTitle: "Fade Society — multi-role booking platform | Myles B. Scott",
     diagramLabel: "Fade Society booking state machine",
-    caption: prose(
-      "Transitions are enforced in typed domain logic against local state.",
-      "The designed production path moves enforcement to a transactional database routine with an idempotency key.",
-    ),
     diagram: `stateDiagram-v2
       [*] --> Pending
       Pending --> Confirmed
@@ -178,6 +170,46 @@ const projects: Record<string, Project> = {
       Confirmed --> Completed
       Confirmed --> Cancelled
       Cancelled --> Confirmed`,
+  },
+  "fraud-investigator": {
+    title: "Fraud Investigator",
+    category: "06 / Applied AI",
+    problem: prose(
+      "Fraud Investigator runs a CrewAI investigator and reviewer pair that calls an XGBoost risk scorer as a tool instead of asking a model to judge risk.",
+    ),
+    decision: prose(
+      "Every case returns ESCALATE or CLEAR with a rationale and an evidence array,",
+      "and the crew is benchmarked against a rules-only baseline and the model alone.",
+    ),
+    stack: "Python · CrewAI · XGBoost · Polars · Gradio",
+    repo: "https://github.com/mscott9160-web/fraud-investigator",
+    metadataTitle: "Fraud Investigator — applied AI | Myles B. Scott",
+    diagramLabel: "Fraud Investigator workflow",
+    diagram: `flowchart TD
+      CASE[Case] --> CREW[CrewAI investigator and reviewer pair]
+      CREW -->|risk scorer tool| MODEL[XGBoost risk scorer]
+      CREW --> OUT[ESCALATE or CLEAR]
+      OUT --> EVIDENCE[Rationale and evidence array]
+      CREW --> BASELINE[Rules-only baseline and model alone]`,
+  },
+  aurora: {
+    title: "Aurora",
+    category: "07 / Agent Tooling",
+    problem: prose(
+      "Aurora defines a 16-role agentic development team once, tool-neutral,",
+      "then installs it into VS Code Copilot and Claude Code through thin per-host wrappers.",
+    ),
+    decision: "It ships 10 reusable skills and scopes file-editing to 4 of the 16 roles.",
+    stack: "Markdown · PowerShell · Bash",
+    repo: "https://github.com/mscott9160-web/aurora-agentic-team",
+    metadataTitle: "Aurora — agent tooling | Myles B. Scott",
+    diagramLabel: "Aurora tool-neutral roles and host wrappers",
+    diagram: `flowchart TD
+      ROLES[16 tool-neutral roles] --> WRAPPERS[Thin per-host wrappers]
+      WRAPPERS --> COPILOT[VS Code Copilot]
+      WRAPPERS --> CLAUDE[Claude Code]
+      ROLES --> SKILLS[10 reusable skills]
+      ROLES --> EDITS[File-editing scoped to 4 roles]`,
   },
   "sneaker-signal": {
     title: "Sneaker Signal",
@@ -271,6 +303,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p>{project.decision}</p>
             <MermaidDiagram chart={project.diagram} label={project.diagramLabel} />
             {project.caption && <p className="diagram-caption">{project.caption}</p>}
+            {slug === "fraud-investigator" && (
+              <div className="benchmark-section">
+                <h3>Was the agent crew worth it?</h3>
+                <BenchmarkPanel />
+              </div>
+            )}
             {project.failSafe && (
               <div className="detail-callout">
                 <p className="eyebrow">Fail-safe behavior</p>
@@ -293,17 +331,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             )}
             <div className="detail-meta">
               <span>{project.stack}</span>
-              <span>{project.status}</span>
+              {project.status && <span>{project.status}</span>}
             </div>
             <div className="hero-actions">
-              <a
-                className="button button-primary"
-                href={project.repo}
-                target="_blank"
-                rel="noreferrer"
-              >
-                View code <span>↗</span>
-              </a>
+              {project.repo && (
+                <a
+                  className="button button-primary"
+                  href={project.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View code <span>↗</span>
+                </a>
+              )}
               <Link className="button button-outline" href="/#work">
                 Back to work <span>↗</span>
               </Link>

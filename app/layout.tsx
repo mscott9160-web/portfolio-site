@@ -3,10 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const siteUrl = "https://myles-scott-portfolio.vercel.app";
-const pageTitle = "Myles B. Scott | Backend Engineer \u2014 Financial Systems & AI";
+const pageTitle = "Myles B. Scott | AI Systems for Financial Infrastructure";
 const pageDescription =
-  "Backend engineer building real-time financial infrastructure and applied AI at USAA. " +
-  "Java, Spring Boot, Kafka, and LLM integration in regulated environments.";
+  "Applied AI and LLM integration for regulated financial infrastructure at USAA, " +
+  "with real-time systems built using Java, Spring Boot, and Kafka.";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +26,10 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     images: ["/og-image.png"],
+  },
+  twitter: {
+    title: pageTitle,
+    description: pageDescription,
   },
 };
 
