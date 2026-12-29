@@ -15,6 +15,8 @@ import { useEffect, useRef, useState } from "react";
 
 const COST_PER_CASE = 0.2341; // measured, agent crew
 const ESCALATE_RATE = 0.6; // 30 of 50 cases escalated
+const RUN_SIZE = 50; // the measured run the figures above come from
+const REST_AFTER_RUN = 2.5; // seconds held on the completed run before restarting
 
 type Particle = {
   t: number;
@@ -83,6 +85,7 @@ export default function HeroPipeline() {
     let clr = 0;
     let cost = 0;
     let spawn = 0;
+    let rest = 0;
     let toolPulse = 0;
     let last = 0;
     let raf = 0;
@@ -98,10 +101,25 @@ export default function HeroPipeline() {
       });
 
     const step = (dt: number) => {
-      spawn += dt;
-      if (spawn > 1.15) {
-        spawn = 0;
-        spawnCase();
+      if (cases >= RUN_SIZE) {
+        // The run is complete. Hold the measured totals, then start a fresh run.
+        if (parts.length === 0) {
+          rest += dt;
+          if (rest > REST_AFTER_RUN) {
+            rest = 0;
+            cases = 0;
+            esc = 0;
+            clr = 0;
+            cost = 0;
+            setStats({ cases, esc, clr, cost });
+          }
+        }
+      } else {
+        spawn += dt;
+        if (spawn > 1.15 && cases + parts.length < RUN_SIZE) {
+          spawn = 0;
+          spawnCase();
+        }
       }
       parts.forEach((p) => {
         p.t += dt * (p.detour ? 1.5 : 0.85);
@@ -253,7 +271,7 @@ export default function HeroPipeline() {
         <Readout k="Cases worked" v={String(stats.cases)} />
         <Readout k="Escalated" v={String(stats.esc)} tone="esc" />
         <Readout k="Cleared" v={String(stats.clr)} tone="clr" />
-        <Readout k="Cost tallied" v={`$${stats.cost.toFixed(3)}`} />
+        <Readout k="Cost tallied" v={`$${stats.cost.toFixed(2)}`} />
         <button
           type="button"
           className="hp-btn"
