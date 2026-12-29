@@ -65,12 +65,6 @@ export default function Home() {
           <span className="signal-mark">✳</span>
         </div>
       </div>
-      <section className="hero-pipeline shell" aria-label="Fraud investigator pipeline">
-        <HeroPipelineLazy />
-        <p className="hp-note">
-          Rates and cost per case are measured over a 50-case run. The cases drawn are illustrative.
-        </p>
-      </section>
       <section className="work-section shell" id="work">
         <div className="section-heading">
           <p className="eyebrow">Selected work</p>
@@ -265,6 +259,17 @@ export default function Home() {
             </div>
           </article>
         </div>
+        <div className="hero-pipeline" aria-label="Fraud Investigator pipeline">
+          <p className="eyebrow">06 / Fraud Investigator</p>
+          <HeroPipelineLazy />
+          <p className="hp-note">
+            Rates and cost per case are measured over a 50-case run. The cases drawn are
+            illustrative.{" "}
+            <Link href="/work/fraud-investigator">
+              Read more <span>↗</span>
+            </Link>
+          </p>
+        </div>
       </section>
       <section className="about-section shell" id="about">
         <div>
@@ -284,11 +289,11 @@ export default function Home() {
             responsibly.
           </p>
           <p>
-            I&apos;m a Software Engineer III at USAA on the financial accounting team. I lead
-            backend development on real-time, event-driven services with Java, Spring Boot, Apache
-            Kafka, Oracle Cloud GL, and enterprise compliance controls baked into every path. I
-            build bidirectional financial APIs and self-service onboarding workflows for new GL
-            source systems.
+            I&apos;m a Software Engineer at USAA on the financial accounting team. I lead backend
+            development on real-time, event-driven services with Java, Spring Boot, Apache Kafka,
+            Oracle Cloud GL, and enterprise compliance controls baked into every path. I build
+            bidirectional financial APIs and self-service onboarding workflows for new GL source
+            systems.
           </p>
           <p className="eyebrow">
             Also exploring — agent evaluation, cost attribution for inference, and where retrieval
