@@ -104,8 +104,43 @@ export default function Home() {
           </h2>
           <p>Each one is public — the code is linked.</p>
         </div>
+        <input
+          type="radio"
+          name="pf"
+          id="pf-all"
+          className="pf-input"
+          defaultChecked
+          aria-label="Show everything"
+        />
+        <input
+          type="radio"
+          name="pf"
+          id="pf-money"
+          className="pf-input"
+          aria-label="Show money and ledger work"
+        />
+        <input
+          type="radio"
+          name="pf"
+          id="pf-ai"
+          className="pf-input"
+          aria-label="Show applied AI work"
+        />
+        <input
+          type="radio"
+          name="pf"
+          id="pf-product"
+          className="pf-input"
+          aria-label="Show product work"
+        />
+        <div className="work-filter">
+          <label htmlFor="pf-all">Everything</label>
+          <label htmlFor="pf-money">Money and ledgers</label>
+          <label htmlFor="pf-ai">Applied AI</label>
+          <label htmlFor="pf-product">Product</label>
+        </div>
         <div className="project-grid">
-          <article className="project-card project-blue">
+          <article className="project-card project-blue" data-tags="ai money">
             <div className="project-top">
               <span>01 / AI Infrastructure</span>
               <span>↗</span>
@@ -129,7 +164,7 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <article className="project-card project-ink">
+          <article className="project-card project-ink" data-tags="money">
             <div className="project-top">
               <span>02 / Payments</span>
               <span>↗</span>
@@ -152,7 +187,7 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <article className="project-card project-blue">
+          <article className="project-card project-blue" data-tags="money">
             <div className="project-top">
               <span>03 / Fintech</span>
               <span>↗</span>
@@ -181,7 +216,7 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <article className="project-card project-ink">
+          <article className="project-card project-ink" data-tags="product">
             <div className="project-top">
               <span>04 / Marketplace</span>
               <span>↗</span>
@@ -210,7 +245,7 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <article className="project-card project-blue">
+          <article className="project-card project-blue" data-tags="product">
             <div className="project-top">
               <span>05 / Data</span>
               <span>↗</span>
@@ -236,7 +271,7 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <article className="project-card project-ink">
+          <article className="project-card project-ink" data-tags="ai">
             <div className="project-top">
               <span>06 / Applied AI</span>
               <span>↗</span>
@@ -262,7 +297,7 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <article className="project-card project-blue">
+          <article className="project-card project-blue" data-tags="ai">
             <div className="project-top">
               <span>07 / Agent Tooling</span>
               <span>↗</span>
