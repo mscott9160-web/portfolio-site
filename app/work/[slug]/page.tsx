@@ -49,7 +49,7 @@ const projects: Record<string, Project> = {
       "Early stage. The completion provider is a stub and embeddings are deterministic placeholders;",
       "the routing, caching, cost, and ledger paths are implemented and tested.",
     ),
-    metadataTitle: "Arbiter — AI inference routing & cost attribution | Myles B. Scott",
+    metadataTitle: "Arbiter — AI inference routing & cost attribution | Myles Scott",
     diagramLabel: "Arbiter request path architecture",
     diagram: `flowchart TD
       C[Client request] --> G[Spring Boot Gateway]
@@ -98,7 +98,7 @@ const projects: Record<string, Project> = {
     stack: "Python · MCP · pytest · uv",
     repo: "https://github.com/mscott9160-web/achlens",
     status: "Synthetic data only; it is not a bank gateway.",
-    metadataTitle: "Achlens — local-first ACH inspection | Myles B. Scott",
+    metadataTitle: "Achlens — local-first ACH inspection | Myles Scott",
     diagramLabel: "Achlens inspection boundaries",
     diagram: `flowchart TD
       F[ACH file content] --> P[Tolerant parser]
@@ -130,7 +130,7 @@ const projects: Record<string, Project> = {
     stack: "Python · FastAPI · Pydantic · React · TypeScript · PostgreSQL · Expo",
     repo: "https://github.com/mscott9160-web/cash-flow-simulator",
     status: prose("Core workflows implemented;", "production infrastructure remains in progress."),
-    metadataTitle: "Cash Flow Simulator — daily projection & schedule optimizer | Myles B. Scott",
+    metadataTitle: "Cash Flow Simulator — daily projection & schedule optimizer | Myles Scott",
     diagramLabel: "Cash Flow Simulator layering",
     diagram: `flowchart TD
       W[React / Vite web client] --> API[FastAPI /api/v1<br/>versioned contract]
@@ -159,7 +159,7 @@ const projects: Record<string, Project> = {
     stack: "TypeScript · React Native · Expo · Supabase · PostgreSQL",
     repo: "https://github.com/mscott9160-web/fade-society",
     status: "Demo and architecture foundation, not a live production marketplace.",
-    metadataTitle: "Fade Society — multi-role booking platform | Myles B. Scott",
+    metadataTitle: "Fade Society — multi-role booking platform | Myles Scott",
     diagramLabel: "Fade Society booking state machine",
     diagram: `stateDiagram-v2
       [*] --> Pending
@@ -183,7 +183,7 @@ const projects: Record<string, Project> = {
     ),
     stack: "Python · CrewAI · XGBoost · Polars · Gradio",
     repo: "https://github.com/mscott9160-web/fraud-investigator",
-    metadataTitle: "Fraud Investigator — applied AI | Myles B. Scott",
+    metadataTitle: "Fraud Investigator — applied AI | Myles Scott",
     diagramLabel: "Fraud Investigator workflow",
     diagram: `flowchart TD
       CASE[Case] --> CREW[CrewAI investigator and reviewer pair]
@@ -202,7 +202,7 @@ const projects: Record<string, Project> = {
     decision: "It ships 10 reusable skills and scopes file-editing to 4 of the 16 roles.",
     stack: "Markdown · PowerShell · Bash",
     repo: "https://github.com/mscott9160-web/aurora-agentic-team",
-    metadataTitle: "Aurora — agent tooling | Myles B. Scott",
+    metadataTitle: "Aurora — agent tooling | Myles Scott",
     diagramLabel: "Aurora tool-neutral roles and host wrappers",
     diagram: `flowchart TD
       ROLES[16 tool-neutral roles] --> WRAPPERS[Thin per-host wrappers]
@@ -223,7 +223,7 @@ const projects: Record<string, Project> = {
     stack: "React · TypeScript · Vite · Supabase · PostgreSQL",
     repo: "https://github.com/mscott9160-web/sneaker-signal",
     status: "Product prototype and production-oriented data foundation.",
-    metadataTitle: "Sneaker Signal — release data provenance | Myles B. Scott",
+    metadataTitle: "Sneaker Signal — release data provenance | Myles Scott",
     diagramLabel: "Sneaker Signal source hierarchy and verification states",
     caption:
       "Row-level security keeps release records scoped to the intended data boundary; verification still depends on source provenance and status.",
@@ -276,7 +276,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <main>
       <nav className="nav shell">
         <Link className="wordmark" href="/">
-          MB<span>.</span>S
+          Myles Scott
         </Link>
         <div className="nav-links">
           <Link href="/#work">Work</Link>

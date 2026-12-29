@@ -6,7 +6,7 @@ export default function Home() {
     <main>
       <nav className="nav shell">
         <a className="wordmark" href="#top">
-          MB<span>.</span>S
+          Myles Scott
         </a>
         <div className="nav-links">
           <a href="#work">Work</a>
@@ -25,7 +25,7 @@ export default function Home() {
             <em>money</em> that has to be right.
           </h1>
           <p className="lede">
-            Myles B. Scott — backend engineer working on financial infrastructure and applied AI. I
+            Myles Scott — backend engineer working on financial infrastructure and applied AI. I
             lead backend development on the platform that replaced my employer&apos;s legacy batch
             accounting with real-time, event-driven services, and established API standards as its
             first API engineer.
@@ -325,7 +325,7 @@ export default function Home() {
         </a>
         <div className="contact-meta">
           <span>Dallas–Fort Worth, Texas</span>
-          <span>© 2026 Myles B. Scott</span>
+          <span>© 2026 Myles Scott</span>
           <span>
             <a href="https://www.linkedin.com/in/mylesbscott/" target="_blank" rel="noreferrer">
               LinkedIn

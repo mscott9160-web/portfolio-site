@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const siteUrl = "https://myles-scott-portfolio.vercel.app";
-const pageTitle = "Myles B. Scott | AI Systems for Financial Infrastructure";
+const pageTitle = "Myles Scott | AI Systems for Financial Infrastructure";
 const pageDescription =
   "Applied AI and LLM integration for regulated financial infrastructure at USAA, " +
   "with real-time systems built using Java, Spring Boot, and Kafka.";
