@@ -1,6 +1,6 @@
 # Portfolio Site
 
-Personal portfolio for Myles B. Scott - a backend engineer working on financial systems and applied AI.
+Personal portfolio for Myles Scott - a backend engineer working on financial systems and applied AI.
 
 **Live:** [myles-scott-portfolio.vercel.app](https://myles-scott-portfolio.vercel.app)
 
