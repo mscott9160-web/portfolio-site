@@ -43,20 +43,44 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div
+        <figure
           className="hero-art reveal-delay"
-          aria-label="Abstract blue geometric portrait placeholder"
+          aria-label="A general ledger posting in which the debits equal the credits"
         >
-          <div className="art-ring ring-one" />
-          <div className="art-ring ring-two" />
-          <div className="art-block block-one" />
-          <div className="art-block block-two" />
-          <div className="art-label">
-            MS / 01
-            <br />
-            FINANCIAL SYSTEMS / APPLIED AI
+          <div className="ledger">
+            <div className="ledger-head">
+              <span>General ledger</span>
+              <span>posting 48213</span>
+            </div>
+            <div className="ledger-body">
+              <span className="lg-acct">1010</span>
+              <span className="lg-desc">Cash and equivalents</span>
+              <span className="lg-dr">412,900.00</span>
+              <span className="lg-cr" />
+
+              <span className="lg-acct">2400</span>
+              <span className="lg-desc">Settlement payable</span>
+              <span className="lg-dr" />
+              <span className="lg-cr">412,900.00</span>
+
+              <span className="lg-acct">6120</span>
+              <span className="lg-desc">Interchange expense</span>
+              <span className="lg-dr">1,847.33</span>
+              <span className="lg-cr" />
+
+              <span className="lg-acct">1010</span>
+              <span className="lg-desc">Cash and equivalents</span>
+              <span className="lg-dr" />
+              <span className="lg-cr">1,847.33</span>
+            </div>
+            <div className="ledger-total">
+              <span className="lg-desc">Totals</span>
+              <span className="lg-dr">414,747.33</span>
+              <span className="lg-cr">414,747.33</span>
+            </div>
+            <figcaption className="ledger-balance">Debits equal credits</figcaption>
           </div>
-        </div>
+        </figure>
       </section>
       <div className="signal-bar">
         <div className="shell signal-inner">
@@ -273,7 +297,7 @@ export default function Home() {
       </section>
       <section className="about-section shell" id="about">
         <div>
-          <p className="eyebrow">A little context / 02</p>
+          <p className="eyebrow">A little context</p>
           <h2>
             Financial systems, where <em>being wrong</em>
             <br />
@@ -289,11 +313,12 @@ export default function Home() {
             responsibly.
           </p>
           <p>
-            I&apos;m a Software Engineer at USAA on the financial accounting team. I lead backend
-            development on real-time, event-driven services with Java, Spring Boot, Apache Kafka,
-            Oracle Cloud GL, and enterprise compliance controls baked into every path. I build
-            bidirectional financial APIs and self-service onboarding workflows for new GL source
-            systems.
+            I&apos;m a Software Engineer at USAA on the financial accounting team, where I lead
+            backend development on the general ledger event ingestion and posting platform. It
+            replaced overnight batch with real-time, event-driven services on Java, Spring Boot,
+            Kafka and OpenShift, with compliance controls on every path. I joined as the team&apos;s
+            first API engineer and built the bidirectional financial APIs and the self-service
+            onboarding that new GL source systems register through.
           </p>
           <p className="eyebrow">
             Also exploring — agent evaluation, cost attribution for inference, and where retrieval
@@ -319,7 +344,7 @@ export default function Home() {
         </div>
       </section>
       <section className="contact-section shell" id="contact">
-        <p className="eyebrow">Have a good problem? / 03</p>
+        <p className="eyebrow">Have a good problem?</p>
         <h2>
           Have a system that
           <br />
