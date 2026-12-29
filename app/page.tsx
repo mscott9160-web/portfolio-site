@@ -394,7 +394,7 @@ export default function Home() {
           mscott9160@outlook.com <span>↗</span>
         </a>
         <div className="contact-meta">
-          <span>Dallas–Fort Worth, Texas</span>
+          <span>Plano, Texas</span>
           <span>© 2026 Myles Scott</span>
           <span>
             <a href="https://www.linkedin.com/in/mylesbscott/" target="_blank" rel="noreferrer">
