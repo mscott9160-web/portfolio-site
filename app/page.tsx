@@ -53,6 +53,11 @@ export default function Home() {
               <span>posting 48213</span>
             </div>
             <div className="ledger-body">
+              <span className="lg-col" />
+              <span className="lg-col" />
+              <span className="lg-col lg-dr">Debit</span>
+              <span className="lg-col lg-cr">Credit</span>
+
               <span className="lg-acct">1010</span>
               <span className="lg-desc">Cash and equivalents</span>
               <span className="lg-dr">412,900.00</span>
