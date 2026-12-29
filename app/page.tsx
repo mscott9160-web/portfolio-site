@@ -6,7 +6,7 @@ export default function Home() {
     <main>
       <nav className="nav shell">
         <a className="wordmark" href="#top">
-          MB<span>.</span>S
+          Myles Scott
         </a>
         <div className="nav-links">
           <a href="#work">Work</a>

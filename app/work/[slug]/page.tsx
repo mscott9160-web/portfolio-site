@@ -276,7 +276,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <main>
       <nav className="nav shell">
         <Link className="wordmark" href="/">
-          MB<span>.</span>S
+          Myles Scott
         </Link>
         <div className="nav-links">
           <Link href="/#work">Work</Link>
