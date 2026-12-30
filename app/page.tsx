@@ -353,7 +353,7 @@ export default function Home() {
             responsibly.
           </p>
           <p>
-            I&apos;m a Software Engineer at USAA on the financial accounting team, where I lead
+            I&apos;m a Software Engineer II at USAA on the financial accounting team, where I lead
             backend development on the general ledger event ingestion and posting platform. It
             replaced overnight batch with real-time, event-driven services on Java, Spring Boot,
             Kafka and OpenShift, with compliance controls on every path. I joined as the team&apos;s
